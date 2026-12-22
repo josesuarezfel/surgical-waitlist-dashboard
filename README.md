@@ -1,6 +1,28 @@
-# Cuadro de mando para la gestión de listas de espera quirúrgicas - TFG
+<div align="center">
 
-Herramienta de generación de datos sintéticos y dashboard de gestión de lista de espera quirúrgica para un hospital español, usando códigos CIE-10-ES reales.
+# Surgical Waitlist Dashboard (TFG)
+
+**Clinical Operations Dashboard & Synthetic Hospital Data Generator (CIE-10-ES)**
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Pytest](https://img.shields.io/badge/Tests-84_Unit_Tests-22C55E?style=for-the-badge&logo=pytest&logoColor=white)
+![Grade](https://img.shields.io/badge/BSc_Thesis-8.8_/_10-7C3AED?style=for-the-badge)
+
+</div>
+
+---
+
+## Overview
+
+Bachelor's Thesis (TFG, **Universidad de La Laguna**, graded **8.8 / 10**) implementing a complete surgical waiting list management dashboard and realistic synthetic hospital data generator built on real Spanish **CIE-10-ES** diagnosis and procedure codes.
+
+### Key Highlights
+- **Realistic Synthetic Data Pipeline:** Combines RAE-CMBD 2022 epidemiological weights, multilingual sentence embeddings, and OpenAI structured generation.
+- **Clinical Prioritization Engine:** Priority-based surgical scheduling compared against FIFO over 12-week simulations.
+- **Cancellation Gap Recovery:** Automated candidate ranking combining clinical priority (60%) and CIE-10-ES procedure similarity (40%).
+- **PDF Reporting & Tested Core:** Exportable surgical schedules (`fpdf2`) backed by **84 unit tests** (`pytest`).
 
 ---
 
@@ -84,8 +106,8 @@ python3 generar_lista_espera_rae.py [N]   # N pacientes (por defecto 500)
 ```
 
 Salidas:
-- `datos_generados/generador/pacientes.csv` — datos identificativos
-- `datos_generados/dashboard/lista_espera_quirurgica.csv` — lista de espera completa lista para el dashboard
+- `datos_generados/generador/pacientes.csv` - datos identificativos
+- `datos_generados/dashboard/lista_espera_quirurgica.csv` - lista de espera completa lista para el dashboard
 
 ### Módulos
 
@@ -181,3 +203,4 @@ pdoc dashboard/ -o docs/
 ```
 
 Los ficheros HTML resultantes se guardan en `docs/` (excluido del repositorio por `.gitignore`).
+
